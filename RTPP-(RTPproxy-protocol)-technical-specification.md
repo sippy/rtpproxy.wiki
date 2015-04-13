@@ -21,8 +21,12 @@ X3.4-1986.
     ALPHA = %x41-5A / %x61-7A   ; A-Z / a-z
     DIGIT = %x30-39 ; 0-9
     DQUOTE = %x22 ; " (double quote)
+    HEX4 =  1*4HEXDIG
     HEXDIG = DIGIT / "A" / "B" / "C" / "D" / "E" / "F"
+    HEXSEQ = HEX4 *( ":" HEX4)
     HTAB = %x09 ; horizontal tab
+    IPV4 = 1*3DIGIT "." 1*3DIGIT "." 1*3DIGIT "." 1*3DIGIT
+    IPV6 = HEXSEQ / HEXSEQ "::" [ HEXSEQ ] / "::" [ HEXSEQ ]
     LF = %x0A ; linefeed
     SP = %x20 ; space
     TOKEN = 1*(ALPHA / DIGIT / "-" / "." / "!" / "%" / "*" / "_" / "+" / "`" / "'" / "~" )
@@ -31,33 +35,141 @@ X3.4-1986.
 
 ## Protocol Description
 
-    CODECS = FIXME
+### Basic Protocol building blocks
+
     COOKIE = 1*VCHAR ; one or more printable characters
     CALLID = WORD [ "@" WORD ]
+    FROM_TAG = TOKEN
+    TO_TAG = TOKEN
+    SEP = 1*WSP
+
+### Delete stream
+
     C_DELETE = "D" ["W"] SEP CALLID SEP FROM_TAG [ SEP TO_TAG ]
+
+### Record stream
+
     C_RECORD = "R" ["S"] SEP CALLID SEP FROM_TAG [ SEP TO_TAG ]
+
+### Start playback (Music-on-hold or early media)
+
     C_PLAY = "P" [ PLAYCOUNT ] SEP CALLID PNAME SEP CODECS SEP FROM_TAG [ SEP TO_TAG ]
+    CODECS = FIXME
+    PLAYCOUNT = 1 * DIGIT
+    PNAME = PATH ; see [RFC 3986](https://tools.ietf.org/html/rfc3986)
+
+### Stop playback
+
     C_NOPLAY = "S" SEP CALLID SEP FROM_TAG [ SEP TO_TAG ]
+
+### Copy stream
+
     C_COPY = "C" [ COPY_PARAMS ] SEP CALLID SEP "-XXX-" SEP FROM_TAG [ SEP TO_TAG ]
+    COPY_PARAMS = FIXME
+
+### Create/update/lookup session
+
     C_UPDATE = "U" [ UPDATE_LOOKUP_PARAMS ] SEP CALLID REMOTE_IP SEP REMOTE_PORT SEP FROM_TAG [ SEP TO_TAG ]  [ SEP NOTIFY_SOCKET SEP NOTIFY_TAG ]
     C_LOOKUP = "L" [ UPDATE_LOOKUP_PARAMS ] SEP CALLID REMOTE_IP SEP REMOTE_PORT SEP FROM_TAG [ SEP TO_TAG ]
-    C_INFO = "I" [ "B" ]
-    C_QUERY = "Q" SEP CALLID SEP FROM_TAG [ SEP TO_TAG ]
-    C_VER_FEATURE = "VF"
-    C_GET_VER = "V"
-    C_DELETE_ALL = "X"
-    C_GET_STATS = "G" [ "V" ] 1*(SEP STAT_NAME)
-    COMMAND = [COOKIE SEP] (C_DELETE / C_RECORD / C_PLAY / C_NOPLAY / C_COPY / C_UPDATE / C_LOOKUP / C_INFO / C_QUERY / C_VER_FEATURE / C_GET_VER / C_DELETE_ALL / C_GET_STATS ) [LF]
-    COPY_PARAMS = FIXME
-    FROM_TAG = TOKEN
-    IPV4 = 1*3DIGIT "." 1*3DIGIT "." 1*3DIGIT "." 1*3DIGIT
-    IPV6 = HEXSEQ / HEXSEQ "::" [ HEXSEQ ] / "::" [ HEXSEQ ]
-    HEXSEQ = HEX4 *( ":" HEX4)
-    HEX4 =  1*4HEXDIG
-    PNAME = FIXME
-    PLAYCOUNT = 1 * DIGIT
     REMOTE_IP = IPV4 / IPV6
     REMOTE_PORT = 1*DIGIT
-    SEP = 1*WSP
-    TO_TAG = TOKEN
     UPDATE_LOOKUP_PARAMS = FIXME
+    NOTIFY_SOCKET = FIXME
+    NOTIFY_TAG = FIXME
+
+### Get information 
+
+    C_INFO = "I" [ INFO_BRIEF ]
+    INFO_BRIEF = "B"
+
+### Query stream info
+
+    C_QUERY = "Q" SEP CALLID SEP FROM_TAG [ SEP TO_TAG ]
+
+### Get list of veatures
+
+    C_VER_FEATURE = "VF"
+
+### Get base version
+
+    C_GET_VER = "V"
+
+### Delete/stop all sessions
+
+    C_DELETE_ALL = "X"
+
+### Get statistics
+
+    C_GET_STATS = "G" [ "V" ] 1*(SEP STAT_NAME)
+    STAT_NAME = FIXME
+
+### Command
+
+    COMMAND = [COOKIE SEP] (C_DELETE / C_RECORD / C_PLAY / C_NOPLAY / C_COPY / C_UPDATE / C_LOOKUP / C_INFO / C_QUERY / C_VER_FEATURE / C_GET_VER / C_DELETE_ALL / C_GET_STATS ) [LF]
+
+### Positive reply
+
+    OK = "0"
+
+### Version reply
+
+    VERSION_ACK = "1"
+    VERSION_NUMBER = ( "20040107" / ; Basic RTP proxy functionality
+            "20050322" / ; Support for multiple RTP streams and MOH
+            "20060704" / ; Support for extra parameter in the V command
+            "20071116" / ; Support for RTP re-packetization
+            "20071218" / ; Support for forking (copying) RTP stream
+            "20080403" / ; Support for RTP statistics querying
+            "20081102" / ; Support for setting codecs in the update/lookup command
+            "20081224" / ; Support for session timeout notifications
+            "20090810" / ; Support for automatic bridging
+            "20140323" / ; Support for tracking/reporting load
+            "20140617" / ; Support for anchoring session connect time
+            "20141004" / ; Support for extendable performance counters
+            "20150330" ) ; Support for allocating a new port ("Un, Ln commands)
+
+### Negative reply
+
+    ECODE_CMDUNKN = "E0"
+    ECODE_PARSE_NARGS = "E1"
+    ECODE_PARSE_MODS = "E2"
+    ECODE_PARSE_1 = "E5"
+    ECODE_PARSE_2 = "E6"
+    ECODE_PARSE_3 = "E7"
+    ECODE_PARSE_4 = "E8"
+    ECODE_PARSE_5 = "E9"
+    ECODE_PARSE_10 = "E10"
+    ECODE_PARSE_11 = "E11"
+    ECODE_PARSE_12 = "E12"
+    ECODE_PARSE_13 = "E13"
+    ECODE_PARSE_14 = "E14"
+    ECODE_PARSE_15 = "E15"
+    ECODE_PARSE_16 = "E16"
+    ECODE_PARSE_6 = "E17"
+    ECODE_PARSE_7 = "E18"
+    ECODE_RTOOBIG_1 = "E25"
+    ECODE_INVLARG_1 = "E31"
+    ECODE_INVLARG_2 = "E32"
+    ECODE_INVLARG_3 = "E33"
+    ECODE_INVLARG_4 = "E34"
+    ECODE_INVLARG_5 = "E35"
+    ECODE_SESUNKN = "E50"
+    ECODE_PLRFAIL = "E60"
+    ECODE_CPYFAIL = "E65"
+    ECODE_STSFAIL = "E68"
+    ECODE_LSTFAIL_1 = "E71"
+    ECODE_LSTFAIL_2 = "E72"
+    ECODE_NOMEM_1 = "E81"
+    ECODE_NOMEM_2 = "E82"
+    ECODE_NOMEM_3 = "E83"
+    ECODE_NOMEM_4 = "E84"
+    ECODE_NOMEM_5 = "E85"
+    ECODE_NOMEM_6 = "E86"
+    ECODE_NOMEM_7 = "E87"
+    ECODE_NOMEM_8 = "E88"
+    ECODE_SLOWSHTDN = "E99"
+
+    ERROR_REPLY = ( ECODE_CMDUNKN / ECODE_PARSE_NARGS / ECODE_PARSE_MODS / ECODE_PARSE_1 / ECODE_PARSE_2 / ECODE_PARSE_3 / ECODE_PARSE_4 / ECODE_PARSE_5 / ECODE_PARSE_10 / ECODE_PARSE_11 / ECODE_PARSE_12 / ECODE_PARSE_13 / ECODE_PARSE_14 / ECODE_PARSE_15 / ECODE_PARSE_16 / ECODE_PARSE_6 / ECODE_PARSE_7 / ECODE_RTOOBIG_1 / ECODE_INVLARG_1 / ECODE_INVLARG_2 / ECODE_INVLARG_3 / ECODE_INVLARG_4 / ECODE_INVLARG_5 / ECODE_SESUNKN / ECODE_PLRFAIL / ECODE_CPYFAIL / ECODE_STSFAIL / ECODE_LSTFAIL_1 / ECODE_LSTFAIL_2 / ECODE_NOMEM_1 / ECODE_NOMEM_2 / ECODE_NOMEM_3 / ECODE_NOMEM_4 / ECODE_NOMEM_5 / ECODE_NOMEM_6 / ECODE_NOMEM_7 / ECODE_NOMEM_8 / ECODE_SLOWSHTDN )
+
+### Reply
+    REPLY = [COOKIE SEP]  ( OK / VERSION_ACK / VERSION_NUMBER / ERROR_REPLY ) [LF]
