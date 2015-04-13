@@ -75,7 +75,7 @@ X3.4-1986.
     REMOTE_PORT = 1*DIGIT
     UPDATE_LOOKUP_PARAMS = FIXME
     NOTIFY_SOCKET = FIXME
-    NOTIFY_TAG = FIXME
+    NOTIFY_TAG = TOKEN
 
 ### Get information 
 
@@ -100,8 +100,30 @@ X3.4-1986.
 
 ### Get statistics
 
-    C_GET_STATS = "G" [ "V" ] 1*(SEP STAT_NAME)
-    STAT_NAME = FIXME
+    C_GET_STATS = "G" [ STAT_VERBOSE ] 1*(SEP STAT_NAME)
+    STAT_VERBOSE = "V"
+    STAT_NAME = ( "nsess_created" /
+            "nsess_destroyed" /
+            "nsess_timeout" /
+            "nsess_complete" /
+            "nsess_nortp" /
+            "nsess_owrtp" /
+            "nsess_nortcp" /
+            "nsess_owrtcp" /
+            "nplrs_created" /
+            "nplrs_destroyed" /
+            "npkts_rcvd" /
+            "npkts_played" /
+            "npkts_relayed" /
+            "npkts_resizer_in" /
+            "npkts_resizer_out" /
+            "npkts_resizer_discard" /
+            "npkts_discard" /
+            "total_duration" /
+            "ncmds_rcvd" /
+            "ncmds_succd" /
+            "ncmds_errs" /
+            "ncmds_repld" )
 
 ### Command
 
@@ -171,5 +193,9 @@ X3.4-1986.
 
     ERROR_REPLY = ( ECODE_CMDUNKN / ECODE_PARSE_NARGS / ECODE_PARSE_MODS / ECODE_PARSE_1 / ECODE_PARSE_2 / ECODE_PARSE_3 / ECODE_PARSE_4 / ECODE_PARSE_5 / ECODE_PARSE_10 / ECODE_PARSE_11 / ECODE_PARSE_12 / ECODE_PARSE_13 / ECODE_PARSE_14 / ECODE_PARSE_15 / ECODE_PARSE_16 / ECODE_PARSE_6 / ECODE_PARSE_7 / ECODE_RTOOBIG_1 / ECODE_INVLARG_1 / ECODE_INVLARG_2 / ECODE_INVLARG_3 / ECODE_INVLARG_4 / ECODE_INVLARG_5 / ECODE_SESUNKN / ECODE_PLRFAIL / ECODE_CPYFAIL / ECODE_STSFAIL / ECODE_LSTFAIL_1 / ECODE_LSTFAIL_2 / ECODE_NOMEM_1 / ECODE_NOMEM_2 / ECODE_NOMEM_3 / ECODE_NOMEM_4 / ECODE_NOMEM_5 / ECODE_NOMEM_6 / ECODE_NOMEM_7 / ECODE_NOMEM_8 / ECODE_SLOWSHTDN )
 
+### Statistics
+
+    STATS_REPLY = 1* ([ STAT_NAME "="] 1*DIGIT SEP )
+
 ### Reply
-    REPLY = [COOKIE SEP]  ( OK / VERSION_ACK / VERSION_NUMBER / ERROR_REPLY ) [LF]
+    REPLY = [COOKIE SEP]  ( OK / VERSION_ACK / VERSION_NUMBER / STATS_REPLY / ERROR_REPLY ) [LF]
