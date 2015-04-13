@@ -39,8 +39,8 @@ X3.4-1986.
 
     COOKIE = 1*VCHAR ; one or more printable characters
     CALLID = WORD [ "@" WORD ]
-    FROM_TAG = TOKEN
-    TO_TAG = TOKEN
+    FROM_TAG = TOKEN ";" 1*DIGIT ; basically a SIP tag with media ID separated by a semicolon
+    TO_TAG = TOKEN ";" 1*DIGIT ; basically a SIP tag with media ID separated by a semicolon
     SEP = 1*WSP
 
 ### Delete stream
