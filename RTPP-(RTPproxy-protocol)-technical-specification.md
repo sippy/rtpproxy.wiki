@@ -79,8 +79,9 @@ X3.4-1986.
 
 ### Get information 
 
-    C_INFO = "I" [ INFO_BRIEF ]
+    C_INFO = "I" [ INFO_BRIEF / INFO_LOAD ]
     INFO_BRIEF = "B"
+    INFO_LOAD = "L"
 
 ### Query stream info
 
@@ -197,5 +198,13 @@ X3.4-1986.
 
     STATS_REPLY = 1* ([ STAT_NAME "="] 1*DIGIT SEP )
 
+### Information
+
+    INFO_REPLY = "sessions created: " 1*DIGIT  LF
+            "active sessions: " 1*DIGIT LF
+            "active streams: " 1*DIGIT LF 
+            "packets received: " 1*DIGIT LF
+            "packets transmitted: " 1*DIGIT LF
+            [ "average load: 0"  LF ] ; stub for now - always returns 0
 ### Reply
-    REPLY = [COOKIE SEP]  ( OK / VERSION_ACK / VERSION_NUMBER / STATS_REPLY / ERROR_REPLY ) [LF]
+    REPLY = [COOKIE SEP]  ( OK / VERSION_ACK / VERSION_NUMBER / STATS_REPLY / INFO_REPLY / ERROR_REPLY ) [LF]
