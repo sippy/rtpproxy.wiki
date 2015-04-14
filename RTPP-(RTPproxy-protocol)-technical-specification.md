@@ -37,11 +37,15 @@ X3.4-1986.
 
 ### Basic Protocol building blocks
 
-    COOKIE = 1*VCHAR ; one or more printable characters
     CALLID = WORD [ "@" WORD ]
-    FROM_TAG = TOKEN ";" 1*DIGIT ; basically a SIP tag with numerical media ID separated by a semicolon
-    TO_TAG = TOKEN ";" 1*DIGIT ; basically a SIP tag with numerical media ID separated by a semicolon
+    CODECS = 1*DIGIT *[ "," 1*DIGIT ] ; comma-separated list of numerical codec
+                                      ; ids
+    COOKIE = 1*VCHAR ; one or more printable characters
+    FROM_TAG = TOKEN ";" 1*DIGIT ; basically a SIP tag with numerical media ID
+                                 ; separated by a semicolon
     SEP = 1*WSP
+    TO_TAG = TOKEN ";" 1*DIGIT ; basically a SIP tag with numerical media ID
+                               ; separated by a semicolon
 
 ### Delete stream
 
@@ -55,8 +59,7 @@ X3.4-1986.
 
 ### Start playback (Music-on-hold or early media)
 
-    C_PLAY = "P" [ PLAYCOUNT ] SEP CALLID PNAME SEP CODECS SEP FROM_TAG [ SEP TO_TAG ]
-    CODECS = FIXME
+    C_PLAY = "P" [ PLAYCOUNT ] SEP CALLID PNAME SEP ("session" / CODECS) SEP FROM_TAG [ SEP TO_TAG ]
     PLAYCOUNT = 1 * DIGIT ; how many times file 'PNAME' must be played
     PNAME = PATH ; see [RFC 3986](https://tools.ietf.org/html/rfc3986)
 
