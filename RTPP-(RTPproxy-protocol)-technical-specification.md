@@ -57,7 +57,7 @@ X3.4-1986.
 
     C_PLAY = "P" [ PLAYCOUNT ] SEP CALLID PNAME SEP CODECS SEP FROM_TAG [ SEP TO_TAG ]
     CODECS = FIXME
-    PLAYCOUNT = 1 * DIGIT
+    PLAYCOUNT = 1 * DIGIT ; how many times file 'PNAME' must be played
     PNAME = PATH ; see [RFC 3986](https://tools.ietf.org/html/rfc3986)
 
 ### Stop playback
