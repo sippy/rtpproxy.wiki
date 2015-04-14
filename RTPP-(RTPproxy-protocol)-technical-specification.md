@@ -50,7 +50,8 @@ X3.4-1986.
 
 ### Record stream
 
-    C_RECORD = "R" ["S"] SEP CALLID SEP FROM_TAG [ SEP TO_TAG ]
+    C_RECORD = "R" [ RECORD_SINGLE_FILE ] SEP CALLID SEP FROM_TAG [ SEP TO_TAG ]
+    RECORD_SINGLE_FILE = "S"
 
 ### Start playback (Music-on-hold or early media)
 
