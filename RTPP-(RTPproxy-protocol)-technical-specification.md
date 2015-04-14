@@ -69,8 +69,9 @@ X3.4-1986.
 
 ### Copy stream
 
-    C_COPY = "C" [ COPY_PARAMS ] SEP CALLID SEP "-XXX-" SEP FROM_TAG [ SEP TO_TAG ]
-    COPY_PARAMS = FIXME
+    C_COPY = "C" [ COPY_SINGLE_FILE ] SEP CALLID SEP COPY_DEST SEP FROM_TAG [ SEP TO_TAG ]
+    COPY_SINGLE_FILE = "S"
+    COPY_DEST = FIXME
 
 ### Create/update/lookup session
 
