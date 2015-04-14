@@ -79,7 +79,7 @@ X3.4-1986.
     NOTIFY_SOCKET = FIXME
     NOTIFY_TAG = TOKEN
 
-### Get information 
+### Get information
 
     C_INFO = "I" [ INFO_BRIEF / INFO_LOAD ]
     INFO_BRIEF = "B"
@@ -204,7 +204,7 @@ X3.4-1986.
 
     INFO_REPLY = "sessions created: " 1*DIGIT  LF
             "active sessions: " 1*DIGIT LF
-            "active streams: " 1*DIGIT LF 
+            "active streams: " 1*DIGIT LF
             "packets received: " 1*DIGIT LF
             "packets transmitted: " 1*DIGIT LF
             [ "average load: 0"  LF ] ; stub for now - always returns 0
