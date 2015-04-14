@@ -71,7 +71,7 @@ X3.4-1986.
 
     C_COPY = "C" [ COPY_SINGLE_FILE ] SEP CALLID SEP COPY_DEST SEP FROM_TAG [ SEP TO_TAG ]
     COPY_SINGLE_FILE = "S"
-    COPY_DEST = FIXME
+    COPY_DEST = "udp:" IPV4 ":" PORT ; no IPv6 support :(
 
 ### Create/update/lookup session
 
