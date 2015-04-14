@@ -80,7 +80,7 @@ X3.4-1986.
     REMOTE_IP = IPV4 / IPV6
     REMOTE_PORT = 1*DIGIT
     UPDATE_LOOKUP_PARAMS = FIXME
-    NOTIFY_SOCKET = FIXME
+    NOTIFY_SOCKET = ( "unix:" PATH / "tcp:" IPV4 ":" PORT ) ; no IPv6 support :(
     NOTIFY_TAG = TOKEN
 
 ### Get information
