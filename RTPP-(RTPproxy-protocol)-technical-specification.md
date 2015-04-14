@@ -45,7 +45,8 @@ X3.4-1986.
 
 ### Delete stream
 
-    C_DELETE = "D" ["W"] SEP CALLID SEP FROM_TAG [ SEP TO_TAG ]
+    C_DELETE = "D" [ DELETE_WEAK ] SEP CALLID SEP FROM_TAG [ SEP TO_TAG ]
+    DELETE_WEAK = "W"
 
 ### Record stream
 
