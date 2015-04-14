@@ -213,4 +213,5 @@ X3.4-1986.
             "packets transmitted: " 1*DIGIT LF
             [ "average load: 0"  LF ] ; stub for now - always returns 0
 ### Reply
+
     REPLY = [COOKIE SEP]  ( OK / VERSION_ACK / VERSION_NUMBER / STATS_REPLY / INFO_REPLY / ERROR_REPLY ) [LF]
