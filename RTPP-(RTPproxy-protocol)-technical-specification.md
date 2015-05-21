@@ -139,9 +139,14 @@ X3.4-1986.
             "npkts_discard" /
             "total_duration" /
             "ncmds_rcvd" /
+            "ncmds_rcvd_ndups" /
             "ncmds_succd" /
             "ncmds_errs" /
-            "ncmds_repld" )
+            "ncmds_repld" /
+            "rtpa_nsent" /
+            "rtpa_nrcvd" /
+            "rtpa_ndups" /
+            "rtpa_perrs" )
 
 ### Command
 
