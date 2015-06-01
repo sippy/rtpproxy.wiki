@@ -106,7 +106,20 @@ X3.4-1986.
 
 ### Get list of veatures
 
-    C_VER_FEATURE = "VF"
+    C_VER_FEATURE = "VF" SEP VERSION_NUMBER
+    VERSION_NUMBER = ( "20040107" / ; Basic RTP proxy functionality
+            "20050322" / ; Support for multiple RTP streams and MOH
+            "20060704" / ; Support for extra parameter in the V command
+            "20071116" / ; Support for RTP re-packetization
+            "20071218" / ; Support for forking (copying) RTP stream
+            "20080403" / ; Support for RTP statistics querying
+            "20081102" / ; Support for setting codecs in the update/lookup command
+            "20081224" / ; Support for session timeout notifications
+            "20090810" / ; Support for automatic bridging
+            "20140323" / ; Support for tracking/reporting load
+            "20140617" / ; Support for anchoring session connect time
+            "20141004" / ; Support for extendable performance counters
+            "20150330" ) ; Support for allocating a new port ("Un, Ln commands)
 
 ### Get base version
 
