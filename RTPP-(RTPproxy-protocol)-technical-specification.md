@@ -29,6 +29,7 @@ X3.4-1986.
     IPV6 = HEXSEQ / HEXSEQ "::" [ HEXSEQ ] / "::" [ HEXSEQ ]
     LF = %x0A ; linefeed
     SP = %x20 ; space
+    PORT = 1*DIGIT
     TOKEN = 1*(ALPHA / DIGIT / "-" / "." / "!" / "%" / "*" / "_" / "+" / "`" / "'" / "~" )
     VCHAR = %x21-7E ; visible (printing) characters
     WORD = 1*(ALPHA / DIGIT / "-" / "." / "!" / "%" / "*" / "_" / "+" / "`" / "'" / "~" / "(" / ")" / "<" / ">" / ":" / "\" / DQUOTE / "/" / "[" / "]" / "?" / "{" / "}" )
@@ -80,7 +81,7 @@ X3.4-1986.
     NOTIFY_SOCKET = ( "unix:" PATH / "tcp:" IPV4 ":" PORT ) ; no IPv6 support :(
     NOTIFY_TAG = TOKEN
     REMOTE_IP = IPV4 / IPV6
-    REMOTE_PORT = 1*DIGIT
+    REMOTE_PORT = PORT
     UPDATE_LOOKUP_PARAMS = 1 * ( UPDATE_LOOKUP_PARAM_ASYMMETRIC / UPDATE_LOOKUP_PARAM_EXTERNAL / UPDATE_LOOKUP_PARAM_INTERNAL / UPDATE_LOOKUP_PARAM_IPV6 / UPDATE_LOOKUP_PARAM_SYMMETRIC / UPDATE_LOOKUP_PARAM_WEAK / UPDATE_LOOKUP_PARAM_REPACKETIZATION / UPDATE_LOOKUP_PARAM_CODECS / UPDATE_LOOKUP_PARAM_LOCAL / UPDATE_LOOKUP_PARAM_REMOTE / UPDATE_LOOKUP_PARAM_NEW_PORT )
     UPDATE_LOOKUP_PARAM_ASYMMETRIC = "A"
     UPDATE_LOOKUP_PARAM_EXTERNAL = "E"
