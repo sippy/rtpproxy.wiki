@@ -105,7 +105,7 @@ X3.4-1986.
 
     C_QUERY = "Q" SEP CALLID SEP FROM_TAG [ SEP TO_TAG ]
 
-### Get list of veatures
+### Get list of features
 
     C_VER_FEATURE = "VF" SEP VERSION_NUMBER
     VERSION_NUMBER = ( "20040107" / ; Basic RTP proxy functionality
