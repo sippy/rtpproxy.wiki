@@ -304,9 +304,11 @@ ttl=59 npkts_ina=0 npkts_ino=0 nrelayed=0 ndropped=0
 # echo "U 123@abc 10.0.0.1 5000 some_to_tag some_from_tag" | nc -U
 /var/run/rtpproxy.sock 57796 # echo "Qv 123@abc some_to_tag some_from_tag
 rtpa_ndups rtpa_nlost" | nc -U /var/run/rtpproxy.sock rtpa_ndups=0
-rtpa_nlost=0 ```
+rtpa_nlost=0
+```
 
 #### Query for defaults, not verbose
+
 ```
 # echo "U 123@abc 10.0.0.1 5000 some_to_tag some_from_tag" | nc -U /var/run/rtpproxy.sock
 57796
