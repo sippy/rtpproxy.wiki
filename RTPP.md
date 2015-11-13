@@ -186,27 +186,42 @@ order as the command specified.
 
 ### Stat names
 
-__TODO Update with new stat counters__
-
-- `nsess_created` - Number of RTP sessions created 
-- `nsess_destroyed` - Number of RTP sessions destroyed 
-- `nsess_complete` - Number of RTP sessions fully setup 
+- `nsess_created` - Number of RTP sessions created
+- `nsess_destroyed` - Number of RTP sessions destroyed
+- `nsess_timeout` - Number of RTP sessions ended due to media timeout
+- `nsess_complete` - Number of RTP sessions fully setup
 - `nsess_nortp` - Number of sessions that had no RTP neither in nor out
-- `nsess_owrtp` - Number of sessions that had one-way RTP only 
+- `nsess_owrtp` - Number of sessions that had one-way RTP only
 - `nsess_nortcp` - Number of sessions that had no RTCP neither in nor out
 - `nsess_owrtcp` - Number of sessions that had one-way RTCP only
 - `nplrs_created` - Number of RTP players created
 - `nplrs_destroyed` - Number of RTP players destroyed
 - `npkts_rcvd` - Total number of RTP/RTPC packets received
-- `npkts_played` - Total number of RTP packets locally generated (played out)
+- `npkts_played` - Total number of RTP packets locally generated (played
+  out)
 - `npkts_relayed` - Total number of RTP/RTPC packets relayed
-- `npkts_resized` - Total number of RTP packets resized (re-packetized)
-- `npkts_discard` - Total number of RTP/RTPC packets discarded 
-- `total_duration` - Cumulative duration of all sessions 
-- `ncmds_rcvd` - Total number of control commands received 
-- `ncmds_succd` - Total number of control commands successfully processed 
-- `ncmds_errs` - Total number of control commands ended up with an error 
-- `ncmds_repld` - Total number of control commands that had a reply generated
+- `npkts_resizer_in` - Total number of RTP packets ingress into resizer
+  (re-packetizer)
+- `npkts_resizer_out` - Total number of RTP packets egress out of resizer
+  (re-packetizer)
+- `npkts_resizer_discard` - Total number of RTP packets dropped by the
+  resizer (re-packetizer)
+- `npkts_discard` - Total number of RTP/RTPC packets discarded
+- `total_duration` - Cumulative duration of all sessions
+- `ncmds_rcvd` - Total number of control commands received
+- `ncmds_rcvd_ndups` - Total number of duplicate control commands received
+- `ncmds_succd` - Total number of control commands successfully processed
+- `ncmds_errs` - Total number of control commands ended up with an error
+- `ncmds_repld` - Total number of control commands that had a reply
+  generated
+- `rtpa_nsent` - Total number of uniqie RTP packets sent to us based on
+  SEQ tracking
+- `rtpa_nrcvd` - Total number of unique RTP packets received by us based
+  on SEQ tracking
+- `rtpa_ndups` - Total number of duplicate RTP packets received by us
+  based on SEQ tracking
+- `rtpa_perrs` - Total number of RTP packets that failed RTP parse routine
+  in SEQ tracking
 
 
 ## Get info summary 
