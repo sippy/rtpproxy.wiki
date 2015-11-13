@@ -43,7 +43,7 @@ tools to do this. The examples that follow use the netcat command
 ### Accessing RTPProxy command channel using udp port
 
 This example assumes you have a running RTPProxy that was started with the
-following flags: `RTPProxy -s udp:127.0.0.1:22222`
+following flags: `rtpproxy -s udp:127.0.0.1:22222`
 
 ```
 nc -u 127.0.0.1 22229
@@ -84,8 +84,8 @@ Returns 0 for unsupported, 1 for supported.
 #### Example of VF where protocol is supported
 
 ```
-echo "VF 20150617" | nc -U /var/run/rtpproxy.sock
-1
+echo "VF 20150616" | nc -U /var/run/rtpproxy.sock
+0
 ```
 
 #### Example of VF where protocol is unsupported
@@ -246,7 +246,7 @@ packets transmitted: 348306157118
 
 ## Play/Inject audio into media stream 
 
-'P[n] call_id pname codecs from_tag [to_tag]'
+`P[n] call_id pname codecs from_tag [to_tag]`
 
 
 ## Query session 
